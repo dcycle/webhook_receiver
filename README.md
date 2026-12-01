@@ -48,19 +48,26 @@ Let's try it:
 
 Now get the webhooks:
 
-    drush ev 'webhook_receiver()->webhooks()'
+    drush ev 'print_r(webhook_receiver()->webhooks())'
 
     Array
     (
-      [webhook_receiver_plugin_log_payload] => Array
+      [webhook_receiver_example_log_payload] => Array
         (
           [plugin_id] => webhook_receiver_example_log_payload
           [token] => YOUR_SECURITY_TOKEN
-          [webhook_path] => /webhook_receiver_example_log_payload/YOUR_SECURITY_TOKEN
+          [webhook_path] => /webhook-receiver/webhook_receiver_example_log_payload/YOUR_SECURITY_TOKEN
         )
     )
 
 In your case, a unique token will appear instead of YOUR_SECURITY_TOKEN. That is meant to secure your webhook and make sure only authorized sources can access it.
+
+If your organization has a token rotation policy, you can rotate your token like this:
+
+    drush ev 'webhook_receiver()->webhookReceiverSecurity()->removeToken("webhook_receiver_example_log_payload")'
+    drush ev 'print_r(webhook_receiver()->webhooks())'
+
+After, you will need to update your endpoints (webhook_path) with third-party services.
 
 Other security methods
 -----
@@ -69,7 +76,7 @@ We do not recommend relying only on the security token in the URL, but that is t
 
 Concretely, you would register your webhook URL to a third-party application, and your webhook URL would contain your security token. This means that anyone with access to the list of webhook endpoints on the third party could have access to your webhook URL and send malicious requests.
 
-We recommend you also rely on [other techniques as described in this Wikipedia article](https://en.wikipedia.org/wiki/Webhook#Authenticating_the_webhook_notification), although these are outside the scope of this module.
+We recommend you also rely on [other techniques as described in this Wikipedia article](https://en.wikipedia.org/wiki/Webhook#Authenticating_the_webhook_notification) or flood control, although these are outside the scope of this module.
 
 Calling the webhook
 -----
@@ -111,6 +118,8 @@ And our webhook does what it's meant to do (as this is just an example): it logs
     ...
     HTTP/1.1 403 Forbidden
     ...
+
+The same 403 response is returned if the plugin ID does not exist, so that the list of webhooks on your site cannot be discovered by trial and error. Use `drush ev 'print_r(webhook_receiver()->webhooks())'` to list your webhooks.
 
 ### As with any webhook, if the payload contains data but is not valid JSON, we get a 400 (bad request) code.
 

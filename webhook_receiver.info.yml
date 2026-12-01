@@ -1,6 +1,6 @@
 ---
-name: Expose Status Report
+name: Webhook Receiver
 type: module
-description: Expose a Drupal site's status report via JSON.
+description: Receive and manage webhooks.
 core_version_requirement: ^10 || ^11
 php: '8.x'

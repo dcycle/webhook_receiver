@@ -88,11 +88,6 @@ class Processor implements ProcessorInterface {
         $log->debug($plugin_id . ' exists, processing.');
         $this->processExisting($app, $plugin_id, $token, $ret, $log, $simulate, $payload);
       }
-      else {
-        $plugins = count($webhooks) ? 'Plugins are ' . implode(', ', array_keys($webhooks)) : 'No plugins were found';
-
-        $log->debug($plugin_id . ' not found in list in webhook plugins. ' . $plugins . '.');
-      }
 
     }
     catch (\Throwable $t) {
@@ -101,6 +96,22 @@ class Processor implements ProcessorInterface {
       $ret['log']['errors'][] = [
         'message' => 'An error occurred during processing. Find the following id in the Drupal logs for details',
         'id' => $this->activityLogger->logThrowable($t),
+      ];
+      return $ret;
+    }
+
+    if (empty($ret['access'])) {
+      // Unknown plugin or invalid token. Return the same generic response in
+      // both cases, without the debug log, so that callers without a valid
+      // token cannot enumerate webhook plugins or learn about the plugins'
+      // internal logic. Use webhook_receiver()->webhooks() to list webhooks.
+      $ret['code'] = self::FORBIDDEN;
+      $ret['access'] = FALSE;
+      $ret['log'] = [
+        'errors' => [],
+        'debug' => [
+          'Access denied. Make sure the plugin ID and token in the path are correct.',
+        ],
       ];
       return $ret;
     }

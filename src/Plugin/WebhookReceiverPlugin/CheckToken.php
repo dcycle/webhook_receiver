@@ -25,7 +25,9 @@ class CheckToken extends WebhookReceiverPluginBase {
    * {@inheritdoc}
    */
   public function before(WebhookReceiver $app, string $plugin_id, string $token, array &$ret, WebhookReceiverLogInterface $log, PayloadInterface $payload, bool $simulate) {
-    if ($app->webhookReceiverSecurity()->token($plugin_id) != $token) {
+    // Use a constant-time comparison to avoid leaking information about the
+    // expected token through response timing (CWE-208).
+    if (!hash_equals($app->webhookReceiverSecurity()->token($plugin_id), $token)) {
       $log->debug('The token is invalid, access is denied.');
       $ret['access'] = FALSE;
     }

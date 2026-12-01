@@ -58,7 +58,7 @@ class WebhookReceiverSecurity {
 
     $plain = sodium_crypto_secretbox_open($ciphertext, $nonce, $key);
     if (!is_string($plain)) {
-      throw new \Exception("The encryption key used to decrypt the string does not seem to be the same as the encryption key used to encrypt it. This can happen, for example, if you have changed your site's hash salt in settings.php. The token cannot be retrieved; please regenerate it using webhook_receiver()->deleteToken(id)");
+      throw new \Exception("The encryption key used to decrypt the string does not seem to be the same as the encryption key used to encrypt it. This can happen, for example, if you have changed your site's hash salt in settings.php. The token cannot be retrieved; please regenerate it using webhook_receiver()->webhookReceiverSecurity()->removeToken(id)");
     }
     sodium_memzero($ciphertext);
     sodium_memzero($key);
