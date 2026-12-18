@@ -61,7 +61,7 @@ class ArrayPathfinderTest extends TestCase {
       [
         'message' => 'Smoke test',
         'input' => [],
-        'path' => [],
+        'path' => [""],
         'expected' => [],
       ],
       [
@@ -127,7 +127,7 @@ class ArrayPathfinderTest extends TestCase {
       [
         'message' => 'FALSE callback returns FALSE.',
         'array' => [],
-        'path' => [],
+        'path' => [""],
         'default' => '',
         'callback' => function ($x) {
           return FALSE;
@@ -137,7 +137,7 @@ class ArrayPathfinderTest extends TestCase {
       [
         'message' => 'TRUE callback returns TRUE.',
         'array' => [],
-        'path' => [],
+        'path' => [""],
         'default' => '',
         'callback' => function ($x) {
           return FALSE;
@@ -193,7 +193,7 @@ class ArrayPathfinderTest extends TestCase {
       [
         'message' => 'Base case',
         'array' => [],
-        'path' => [],
+        'path' => [""],
         'default' => '',
         'expected' => '',
       ],
