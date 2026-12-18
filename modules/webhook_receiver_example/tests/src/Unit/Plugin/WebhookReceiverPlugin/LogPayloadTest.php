@@ -25,11 +25,11 @@ class LogPayloadTest extends TestCase {
    * @param array $input
    *   The input.
    * @param array $expected_errors
-   *   An array of expected errors.
+   *   An array of expected_errors.
    * @param array $expected_debug_messages
    *   An array of expected debug messages.
    * @param bool $expected_result
-   *   The expected result.
+   *   The expected_result.
    * @param string $exception
    *   The exception class expected or an empty string if no exception is
    *   expected.
@@ -40,7 +40,7 @@ class LogPayloadTest extends TestCase {
   #[DataProvider('providervalidatePayload')]
   public function testvalidatePayload(string $message, array $input, array $expected_errors, array $expected_debug_messages, bool $expected_result, string $exception) {
     $object = $this->getMockBuilder(LogPayload::class)
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -109,11 +109,11 @@ class LogPayloadTest extends TestCase {
       [
         'message' => 'Required key does not exist',
         'input' => [],
-        'expected errors' => [
+        'expected_errors' => [
           'We are expecting the payload to contain the key "' . LogPayload::PAYLOAD_REQUIRED_KEY . '" and for it to be a non-empty string.',
         ],
         'expected_debug_messages' => [],
-        'expected result' => FALSE,
+        'expected_result' => FALSE,
         'exception' => '',
       ],
       [
@@ -121,11 +121,11 @@ class LogPayloadTest extends TestCase {
         'input' => [
           LogPayload::PAYLOAD_REQUIRED_KEY => '',
         ],
-        'expected errors' => [
+        'expected_errors' => [
           'We are expecting the payload to contain the key "' . LogPayload::PAYLOAD_REQUIRED_KEY . '" and for it to be a non-empty string.',
         ],
         'expected_debug_messages' => [],
-        'expected result' => FALSE,
+        'expected_result' => FALSE,
         'exception' => '',
       ],
       [
@@ -135,9 +135,9 @@ class LogPayloadTest extends TestCase {
             'this is an array, not a string :(',
           ],
         ],
-        'expected errors' => [],
+        'expected_errors' => [],
         'expected_debug_messages' => [],
-        'expected result' => FALSE,
+        'expected_result' => FALSE,
         'exception' => '\Throwable',
       ],
       [
@@ -145,11 +145,11 @@ class LogPayloadTest extends TestCase {
         'input' => [
           LogPayload::PAYLOAD_REQUIRED_KEY => 'Yay, this is a string',
         ],
-        'expected errors' => [],
+        'expected_errors' => [],
         'expected_debug_messages' => [
           'The payload is valid.',
         ],
-        'expected result' => TRUE,
+        'expected_result' => TRUE,
         'exception' => '',
       ],
       [
@@ -157,9 +157,9 @@ class LogPayloadTest extends TestCase {
         'input' => [
           LogPayload::PAYLOAD_REQUIRED_KEY => LogPayload::VALUE_TO_SIMULATE_EXCEPTION_ON_VALIDATE,
         ],
-        'expected errors' => [],
+        'expected_errors' => [],
         'expected_debug_messages' => [],
-        'expected result' => TRUE,
+        'expected_result' => TRUE,
         'exception' => '\Exception',
       ],
     ];
