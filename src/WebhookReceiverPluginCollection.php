@@ -29,6 +29,7 @@ class WebhookReceiverPluginCollection implements WebhookReceiverPluginInterface 
    * @throws \Exception
    */
   public function pluginManager() {
+    // @phpstan-ignore-next-line
     return \Drupal::service('plugin.manager.webhook_receiver');
   }
 

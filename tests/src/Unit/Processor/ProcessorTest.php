@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\webhook_receiver\Unit\Processor;
 
-use Drupal\webhook_receiver\Processor\Processor;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\webhook_receiver\Processor\Processor;
 
 /**
  * Test Processor.
  *
  * @group webhook_receiver
  */
+#[Group('webhook_receiver')]
 class ProcessorTest extends TestCase {
 
   /**
@@ -17,8 +19,8 @@ class ProcessorTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(Processor::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

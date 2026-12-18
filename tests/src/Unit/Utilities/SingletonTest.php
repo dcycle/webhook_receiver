@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\webhook_receiver\Unit\Utilities;
 
-use Drupal\webhook_receiver\Utilities\Singleton;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\webhook_receiver\Utilities\Singleton;
 
 // @codingStandardsIgnoreStart
 class DummySingletonObject {
@@ -17,6 +18,7 @@ class DummySingletonObject {
  *
  * @group webhook_receiver
  */
+#[Group('webhook_receiver')]
 class SingletonTest extends TestCase {
 
   /**

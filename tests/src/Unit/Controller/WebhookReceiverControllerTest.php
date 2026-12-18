@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\webhook_receiver\Unit\Controller;
 
-use Drupal\webhook_receiver\Controller\WebhookReceiverController;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\webhook_receiver\Controller\WebhookReceiverController;
 
 /**
  * Test WebhookReceiverController.
  *
  * @group webhook_receiver
  */
+#[Group('webhook_receiver')]
 class WebhookReceiverControllerTest extends TestCase {
 
   /**
@@ -17,8 +19,8 @@ class WebhookReceiverControllerTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(WebhookReceiverController::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

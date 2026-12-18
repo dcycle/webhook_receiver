@@ -19,3 +19,7 @@ services:
       - '@database'
       - '@datetime.time'
       - '@webhook_receiver.payload_factory'
+
+  Drupal\webhook_receiver_defer\Hook\WebhookReceiverDeferHooks:
+    class: Drupal\webhook_receiver_defer\Hook\WebhookReceiverDeferHooks
+    autowire: true

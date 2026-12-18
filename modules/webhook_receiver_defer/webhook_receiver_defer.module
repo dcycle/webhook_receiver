@@ -6,6 +6,8 @@
  */
 
 // @codingStandardsIgnoreStart
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\webhook_receiver_defer\Hook\WebhookReceiverDeferHooks;
 use Drupal\webhook_receiver_defer\WebhookReceiverDefer;
 // @codingStandardsIgnoreEnd
 
@@ -19,13 +21,13 @@ use Drupal\webhook_receiver_defer\WebhookReceiverDefer;
 // PHP Lint wants this to be prefixed with the module name, but it _is_
 // the same as the module name, so I consider this ok.
 function webhook_receiver_defer() : WebhookReceiverDefer {
-// @codingStandardsIgnoreEnd
   return \Drupal::service('webhook_receiver_defer');
 }
 
 /**
  * Implements hook_cron().
  */
+#[LegacyHook]
 function webhook_receiver_defer_cron() {
-  webhook_receiver_defer()->hookCron();
+  \Drupal::service(WebhookReceiverDeferHooks::class)->cron();
 }
