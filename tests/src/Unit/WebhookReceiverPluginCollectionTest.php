@@ -42,12 +42,21 @@ class WebhookReceiverPluginCollectionTest extends TestCase {
     // @codingStandardsIgnoreStart
     $object->method('pluginManager')
       ->willReturn(new class($input) {
-        public function __construct($input) {
+
+        /**
+         * The mock plugin definitions.
+         *
+         * @var array
+         */
+        private array $input;
+
+        public function __construct(array $input) {
           $this->input = $input;
         }
         public function getDefinitions() {
           return $this->input;
         }
+
       });
 
     $output = $object->pluginDefinitions();
@@ -142,9 +151,18 @@ class WebhookReceiverPluginCollectionTest extends TestCase {
         function __construct() {}
         function createInstance($x) {
           return new class('Instance of ' . $x) extends WebhookReceiverPluginBase {
+
+            /**
+             * The mock plugin definitions.
+             *
+             * @var string
+             */
+            private string $name;
+
             public function __construct(string $name) {
               $this->name = $name;
             }
+
           };
         }
       });

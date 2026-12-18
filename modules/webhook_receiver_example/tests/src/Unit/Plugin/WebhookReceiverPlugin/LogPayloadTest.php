@@ -2,16 +2,19 @@
 
 namespace Drupal\Tests\webhook_receiver_example\Unit\Plugin\WebhookReceiverPlugin;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\TestCase;
 use Drupal\webhook_receiver\Payload\Payload;
 use Drupal\webhook_receiver\WebhookReceiverLog\WebhookReceiverLog;
 use Drupal\webhook_receiver_example\Plugin\WebhookReceiverPlugin\LogPayload;
-use PHPUnit\Framework\TestCase;
 
 /**
  * Test LogPayload.
  *
  * @group webhook_receiver
  */
+#[Group('webhook_receiver')]
 class LogPayloadTest extends TestCase {
 
   /**
@@ -34,6 +37,7 @@ class LogPayloadTest extends TestCase {
    * @cover ::validatePayload
    * @dataProvider providervalidatePayload
    */
+  #[DataProvider('providervalidatePayload')]
   public function testvalidatePayload(string $message, array $input, array $expected_errors, array $expected_debug_messages, bool $expected_result, string $exception) {
     $object = $this->getMockBuilder(LogPayload::class)
       ->setMethods(NULL)
@@ -46,9 +50,18 @@ class LogPayloadTest extends TestCase {
 
     // @codingStandardsIgnoreStart
     $output = $object->validatePayload(new class($input) extends Payload {
-      public function __construct($input) {
+
+      /**
+       * The mock plugin definitions.
+       *
+       * @var array
+       */
+      private array $input;
+
+      public function __construct(array $input) {
         $this->input = $input;
       }
+
       public function validatePath(array $path, $default, callable $callback) : bool {
         if (!isset($this->input[$path[0]])) {
           return FALSE;
@@ -91,7 +104,7 @@ class LogPayloadTest extends TestCase {
   /**
    * Provider for testvalidatePayload().
    */
-  public function providervalidatePayload() {
+  public static function providervalidatePayload() {
     return [
       [
         'message' => 'Required key does not exist',

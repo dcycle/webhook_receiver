@@ -20,7 +20,7 @@ class WebhookReceiverPluginBaseTest extends TestCase {
   public function testSmoke() {
     $object = $this->getMockBuilder(WebhookReceiverPluginBase::class)
       // [] no methods are mocked; otherwise list the methods here.
-      ->onlyMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

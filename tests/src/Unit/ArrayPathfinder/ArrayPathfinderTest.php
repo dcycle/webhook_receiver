@@ -101,8 +101,8 @@ class ArrayPathfinderTest extends TestCase {
   #[DataProvider('providerValidatePath')]
   public function testValidatePath(string $message, array $array, array $path, $default, callable $callback, bool $expected) {
     $object = $this->getMockBuilder(ArrayPathfinder::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->onlyMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -167,8 +167,8 @@ class ArrayPathfinderTest extends TestCase {
   #[DataProvider('providerGet')]
   public function testGet(string $message, array $array, array $path, $default, $expected) {
     $object = $this->getMockBuilder(ArrayPathfinder::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->onlyMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
