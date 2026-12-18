@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\webhook_receiver\Unit\ArrayPathfinder;
 
-use Drupal\webhook_receiver\ArrayPathfinder\ArrayPathfinder;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\webhook_receiver\ArrayPathfinder\ArrayPathfinder;
 
 /**
  * Test ArrayPathfinder.
  *
  * @group webhook_receiver
  */
+#[Group('webhook_receiver')]
 class ArrayPathfinderTest extends TestCase {
 
   /**
@@ -27,10 +30,11 @@ class ArrayPathfinderTest extends TestCase {
    * @cover ::unset
    * @dataProvider providerUnset
    */
+  #[DataProvider('providerUnset')]
   public function testUnset(string $message, array $input, array $path, array $expected) {
     $object = $this->getMockBuilder(ArrayPathfinder::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -52,7 +56,7 @@ class ArrayPathfinderTest extends TestCase {
   /**
    * Provider for testUnset().
    */
-  public function providerUnset() {
+  public static function providerUnset() {
     return [
       [
         'message' => 'Smoke test',
@@ -94,10 +98,11 @@ class ArrayPathfinderTest extends TestCase {
    * @cover ::validatePath
    * @dataProvider providerValidatePath
    */
+  #[DataProvider('providerValidatePath')]
   public function testValidatePath(string $message, array $array, array $path, $default, callable $callback, bool $expected) {
     $object = $this->getMockBuilder(ArrayPathfinder::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods(NULL)
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -117,7 +122,7 @@ class ArrayPathfinderTest extends TestCase {
   /**
    * Provider for testValidatePath().
    */
-  public function providerValidatePath() {
+  public static function providerValidatePath() {
     return [
       [
         'message' => 'FALSE callback returns FALSE.',
@@ -159,10 +164,11 @@ class ArrayPathfinderTest extends TestCase {
    * @cover ::get
    * @dataProvider providerGet
    */
+  #[DataProvider('providerGet')]
   public function testGet(string $message, array $array, array $path, $default, $expected) {
     $object = $this->getMockBuilder(ArrayPathfinder::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods(NULL)
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -182,7 +188,7 @@ class ArrayPathfinderTest extends TestCase {
   /**
    * Provider for testGet().
    */
-  public function providerGet() {
+  public static function providerGet() {
     return [
       [
         'message' => 'Base case',

@@ -12,7 +12,7 @@
  * See also https://blog.dcycle.com/unit
  */
 
-spl_autoload_register(function ($class) {
+spl_autoload_register(function ($class): void {
   $custom_code = [
     'webhook_receiver' => '.',
     'webhook_receiver_example' => 'modules/webhook_receiver_example',

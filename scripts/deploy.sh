@@ -6,8 +6,8 @@
 #
 set -e
 
-if [ "$1" != "11" ] && [ "$1" != "10" ]; then
-  >&2 echo "Please specify 11 or 10"
+if [ "$1" != "11" ] && [ "$1" != "12" ]; then
+  >&2 echo "Please specify 11 or 12"
   exit 1;
 fi
 
@@ -24,12 +24,12 @@ echo '-----'
 echo 'About to start persistent (-d) containers based on the images defined'
 echo 'in ./Dockerfile-* files. We are also telling docker-compose to'
 echo 'rebuild the images if they are out of date.'
-docker-compose -f docker-compose.yml -f docker-compose."$1".yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose."$1".yml up -d --build
 
 echo ''
 echo '-----'
 echo 'Running the deploy scripts on the container.'
-docker-compose exec -T drupal /bin/bash -c 'cd ./modules/custom/webhook_receiver/scripts/lib/docker-resources && ./deploy.sh'
+docker compose exec -T drupal /bin/bash -c 'cd ./modules/custom/webhook_receiver/scripts/lib/docker-resources && ./deploy.sh'
 
 echo ''
 echo '-----'

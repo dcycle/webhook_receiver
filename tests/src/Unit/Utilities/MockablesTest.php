@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\webhook_receiver\Unit\Utilities;
 
-use Drupal\webhook_receiver\Utilities\Mockables;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\webhook_receiver\Utilities\Mockables;
 
 // @codingStandardsIgnoreStart
 class DummyMockablesObject {
@@ -17,6 +18,7 @@ class DummyMockablesObject {
  *
  * @group webhook_receiver
  */
+#[Group('webhook_receiver')]
 class MockablesTest extends TestCase {
 
   /**

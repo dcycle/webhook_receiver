@@ -2,15 +2,18 @@
 
 namespace Drupal\Tests\webhook_receiver\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\TestCase;
 use Drupal\webhook_receiver\WebhookReceiverPluginBase;
 use Drupal\webhook_receiver\WebhookReceiverPluginCollection;
-use PHPUnit\Framework\TestCase;
 
 /**
  * Test WebhookReceiverPluginCollection.
  *
  * @group webhook_receiver
  */
+#[Group('webhook_receiver')]
 class WebhookReceiverPluginCollectionTest extends TestCase {
 
   /**
@@ -26,10 +29,11 @@ class WebhookReceiverPluginCollectionTest extends TestCase {
    * @cover ::pluginDefinitions
    * @dataProvider providerPluginDefinitions
    */
+  #[DataProvider('providerPluginDefinitions')]
   public function testPluginDefinitions(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(WebhookReceiverPluginCollection::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      ->onlyMethods([
         'pluginManager',
       ])
       ->disableOriginalConstructor()
@@ -63,7 +67,7 @@ class WebhookReceiverPluginCollectionTest extends TestCase {
   /**
    * Provider for testPluginDefinitions().
    */
-  public function providerPluginDefinitions() {
+  public static function providerPluginDefinitions() {
     return [
       [
         'message' => 'Already sorted',
@@ -119,10 +123,11 @@ class WebhookReceiverPluginCollectionTest extends TestCase {
    * @cover ::plugins
    * @dataProvider providerPlugins
    */
+  #[DataProvider('providerPlugins')]
   public function testPlugins(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(WebhookReceiverPluginCollection::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([
         'pluginDefinitions',
         'pluginManager',
       ])
@@ -186,7 +191,7 @@ class WebhookReceiverPluginCollectionTest extends TestCase {
   /**
    * Provider for testPlugins().
    */
-  public function providerPlugins() {
+  public static function providerPlugins() {
     return [
       [
         'message' => 'Plugins exist',
