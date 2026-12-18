@@ -29,6 +29,5 @@ function webhook_receiver_defer() : WebhookReceiverDefer {
  */
 #[LegacyHook]
 function webhook_receiver_defer_cron() {
-  webhook_receiver_defer()->hookCron();
   \Drupal::service(WebhookReceiverDeferHooks::class)->cron();
 }
