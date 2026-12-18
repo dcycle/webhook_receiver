@@ -4,6 +4,9 @@ namespace Drupal\webhook_receiver\Attribute;
 
 use Drupal\Component\Plugin\Attribute\Plugin;
 
+/**
+ * Defines an Webhook Receiver Plugin attribute.
+ */
 #[\Attribute(\Attribute::TARGET_CLASS)]
 class WebhookReceiverPluginAttribute extends Plugin {
 

@@ -2,7 +2,6 @@
 
 namespace Drupal\webhook_receiver_defer\Hook;
 
-use Drupal\webhook_receiver_defer\WebhookReceiverDefer;
 use Drupal\Core\Hook\Attribute\Hook;
 
 /**

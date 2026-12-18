@@ -2,7 +2,6 @@
 
 namespace Drupal\Tests\webhook_receiver\Unit\Controller;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Drupal\webhook_receiver\Controller\WebhookReceiverController;
