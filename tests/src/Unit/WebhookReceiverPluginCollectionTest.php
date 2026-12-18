@@ -146,19 +146,18 @@ class WebhookReceiverPluginCollectionTest extends TestCase {
     // @codingStandardsIgnoreStart
     $object->method('pluginDefinitions')
       ->willReturn($input);
+
     $object->method('pluginManager')
       ->willReturn(new class() {
         function __construct() {}
         function createInstance($x) {
           return new class('Instance of ' . $x) extends WebhookReceiverPluginBase {
-
             /**
              * The mock plugin definitions.
              *
              * @var string
              */
-            private string $name;
-
+            public string $name;
             public function __construct(string $name) {
               $this->name = $name;
             }
