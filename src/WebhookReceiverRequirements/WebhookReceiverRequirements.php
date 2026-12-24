@@ -2,6 +2,7 @@
 
 namespace Drupal\webhook_receiver\WebhookReceiverRequirements;
 
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\webhook_receiver\WebhookReceiver;
 
@@ -52,7 +53,7 @@ class WebhookReceiverRequirements {
       'title' => $this->t('Number of webhook_receiver endpoints'),
       'description' => $num_endpoints ? $this->t('There is at least one webhook_receiver endpoint. You can see all endpoints by running webhook_receiver()->webhooks().') : $this->t('There are no webhook_receiver endpoints. You should either uninstall webhook_receiver, or add endpoints by following the instructions at https://github.com/dcycle/webhook_receiver.'),
       'value' => $num_endpoints,
-      'severity' => $num_endpoints ? REQUIREMENT_INFO : REQUIREMENT_WARNING,
+      'severity' => $num_endpoints ? RequirementSeverity::Info : RequirementSeverity::Warning,
     ];
     return $requirements;
   }

@@ -1,4 +1,4 @@
-[![CircleCI](https://circleci.com/gh/dcycle/webhook_receiver/tree/1.x.svg?style=svg)](https://circleci.com/gh/dcycle/webhook_receiver/tree/1.x)
+[![GitHub Actions](https://github.com/dcycle/webhook_receiver/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 Webhook Receiver
 =====

@@ -4,8 +4,8 @@
 #
 set -e
 
-WEBPATH=$(docker-compose exec -T drupal /bin/bash -c "drush ev 'webhook_receiver()->printTestPath();'")
-DOMAIN=$(docker-compose port webserver 80)
+WEBPATH=$(docker compose exec -T drupal /bin/bash -c "drush ev 'webhook_receiver()->printTestPath();'")
+DOMAIN=$(docker compose port webserver 80)
 
 FULL=http://"$DOMAIN""$WEBPATH"
 

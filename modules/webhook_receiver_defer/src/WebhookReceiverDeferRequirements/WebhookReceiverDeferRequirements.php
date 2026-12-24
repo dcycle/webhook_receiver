@@ -2,6 +2,7 @@
 
 namespace Drupal\webhook_receiver_defer\WebhookReceiverDeferRequirements;
 
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\webhook_receiver_defer\WebhookReceiverDefer;
 
@@ -51,7 +52,7 @@ class WebhookReceiverDeferRequirements {
       'title' => $this->t('webhook_receiver_defer database usage'),
       'description' => $this->t('webhook_receiver_defer defers processing of webhooks because certain cloud services require an immediate response.'),
       'value' => $this->calcUsage(),
-      'severity' => REQUIREMENT_INFO,
+      'severity' => RequirementSeverity::Info,
     ];
     return $requirements;
   }
