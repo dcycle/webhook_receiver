@@ -107,6 +107,8 @@ class Processor implements ProcessorInterface {
       // internal logic. Use webhook_receiver()->webhooks() to list webhooks.
       $ret['code'] = self::FORBIDDEN;
       $ret['access'] = FALSE;
+      // Only set for existing plugins, so it would reveal that they exist.
+      unset($ret['continue']);
       $ret['log'] = [
         'errors' => [],
         'debug' => [

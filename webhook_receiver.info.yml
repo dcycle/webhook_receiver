@@ -1,5 +1,6 @@
 ---
 name: Webhook Receiver
 type: module
-core_version_requirement: ^11 || ^12
+description: Receive and manage webhooks.
+core_version_requirement: ^11.2 || ^12
 php: '8.x'

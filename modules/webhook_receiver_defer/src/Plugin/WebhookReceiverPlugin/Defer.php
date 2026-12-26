@@ -60,6 +60,14 @@ class Defer extends WebhookReceiverPluginBase implements ContainerFactoryPluginI
    * {@inheritdoc}
    */
   public function before(WebhookReceiver $app, string $plugin_id, string $token, array &$ret, WebhookReceiverLogInterface $log, PayloadInterface $payload, bool $simulate) {
+    // Check access before reading the payload: otherwise a malformed payload
+    // could trigger an error, revealing to unauthenticated callers that the
+    // plugin exists.
+    if (!$ret['access']) {
+      $log->debug('Access is denied; we will not defer execution');
+      return;
+    }
+
     if ($payload->getBool(['no-defer'], default: FALSE) == TRUE) {
       // Just ignore the request to defer. Do nothing. This might be useful
       // for request-response tests which require immediate responses and the
@@ -71,11 +79,6 @@ class Defer extends WebhookReceiverPluginBase implements ContainerFactoryPluginI
       // This also avoids infinite loops, as when requests are processed during
       // cron, we set 'no-defer' on the payload.
       $payload->unset(['no-defer']);
-      return;
-    }
-
-    if (!$ret['access']) {
-      $log->debug('Access is denied; we will not defer execution');
       return;
     }
 

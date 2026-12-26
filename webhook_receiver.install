@@ -5,6 +5,8 @@
  * Install hooks.
  */
 
+use Drupal\webhook_receiver\WebhookReceiverSecurity\WebhookReceiverSecurity;
+
 /**
  * Implements hook_requirements().
  */
@@ -25,5 +27,5 @@ function webhook_receiver_requirements(string $phase) : array {
  * Implements hook_uninstall().
  */
 function webhook_receiver_uninstall() {
-  \Drupal::state()->delete('webhook_receiver_security');
+  \Drupal::state()->delete(WebhookReceiverSecurity::STATE_VAR);
 }
